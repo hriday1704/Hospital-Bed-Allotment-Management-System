@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Management - Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="top-nav">
+    <div class="logo">Hospital Admin Panel</div>
+    <nav>
+      <ul>
+        <li><a href="#" id="logoutButton">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <ul>
+      <li onclick="showSection('dashboard')"><i class="fas fa-home"></i> Dashboard</li>
+      <li onclick="showSection('beds')"><i class="fas fa-bed"></i> Bed Management</li>
+      <li onclick="showSection('appointments')"><i class="fas fa-calendar-alt"></i> Appointments</li>
+      <li onclick="showSection('history')"><i class="fas fa-history"></i> History</li>
+    </ul>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="section">
+      <h2>Admin Dashboard</h2>
+      <div class="dashboard-container">
+        <div class="stats-card">
+          <i class="fas fa-user-injured"></i>
+          <h3>Total Patients</h3>
+          <p id="patientCount">0</p>
+        </div>
+        <div class="stats-card">
+          <i class="fas fa-procedures"></i>
+          <h3>Available Beds</h3>
+          <p id="bedCount">10</p>
+        </div>
+        <div class="stats-card">
+          <i class="fas fa-calendar-check"></i>
+          <h3>Today's Appointments</h3>
+          <p id="appointmentCount">0</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beds Section -->
+    <section id="beds" class="section hidden">
+      <h2>Bed Allotment</h2>
+      <form id="bedForm">
+        <label>Patient ID:</label>
+        <input type="text" id="bedPatientId" required />
+        <label>Patient Name:</label>
+        <input type="text" id="bedPatientName" required />
+        <label>Emergency Priority:</label>
+        <select id="emergencyPriority" required>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <label>Injury Type:</label>
+        <input type="text" id="injuryType" required />
+        <label>Allotment Date:</label>
+        <input type="date" id="allotmentDate" required />
+        <button type="submit">Allot Bed</button>
+      </form>
+      <h3>Bed Allotments</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Patient ID</th>
+            <th>Patient Name</th>
+            <th>Emergency Priority</th>
+            <th>Bed Number</th>
+            <th>Injury Type</th>
+            <th>Allotment Date</th>
+            <th>Discharge Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="bedTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Appointments Section -->
+    <section id="appointments" class="section hidden">
+      <h2>Appointments Management</h2>
+      <form id="appointmentForm">
+        <label>Patient ID:</label>
+        <input type="text" id="patientId" required />
+        <label>Patient Name:</label>
+        <input type="text" id="patientName" required />
+        <label>Age:</label>
+        <input type="number" id="age" required />
+        <label>Gender:</label>
+        <select id="gender" required>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+        <label>Appointment Date:</label>
+        <input type="date" id="appointmentDate" required />
+        <label>Appointment Time:</label>
+        <input type="time" id="appointmentTime" required />
+        <button type="submit">Schedule Appointment</button>
+      </form>
+      <h3>Scheduled Appointments</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Patient ID</th>
+            <th>Patient Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Appointment Date</th>
+            <th>Appointment Time</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="appointmentTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="section hidden">
+      <h2>Patient History</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Patient ID</th>
+            <th>Patient Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Appointment Date</th>
+            <th>Appointment Time</th>
+            <th>Emergency Priority</th>
+            <th>Bed Number</th>
+            <th>Injury Type</th>
+            <th>Allotment Date</th>
+            <th>Discharge Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="historyTableBody"></tbody>
+      </table><br/><br/>
+      <button id="downloadCSVButton">Download CSV</button>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

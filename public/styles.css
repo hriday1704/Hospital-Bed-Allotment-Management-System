@@ -1,0 +1,267 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    display: flex;
+    background: #f4f4f4;
+    height: 100vh; /* Full height */
+    overflow: hidden; /* Prevent body scrolling */
+}
+
+/* Top Navigation */
+.top-nav {
+    background: #004080;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 60px;
+    z-index: 1000;
+}
+
+.top-nav .logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.top-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.top-nav ul li {
+    margin-left: 20px;
+}
+
+.top-nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #002244;
+    color: white;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    height: calc(100vh - 60px);
+    padding-top: 20px;
+    overflow-y: auto; /* Enable scrolling for sidebar if content overflows */
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    padding: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.sidebar ul li:hover {
+    background: #0066cc;
+}
+
+/* Content (Scrollable Area) */
+.content {
+    margin-left: 240px;
+    margin-top: 60px;
+    padding: 20px;
+    height: calc(100vh - 60px);
+    overflow-y: auto; /* Enable scrolling for main content */
+    width: calc(100% - 240px);
+}
+
+/* Sections */
+.section {
+    display: none;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.section:not(.hidden) {
+    display: block;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Form Styling */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    max-width: 400px;
+}
+
+input, select, button {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    background: #004080;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #003366;
+}
+
+/* Table */
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background: #004080;
+    color: white;
+}
+
+/* Dashboard Styling */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Stats Cards */
+.stats-card {
+    background: linear-gradient(135deg, #004080, #0066cc);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease-in-out;
+    position: relative;
+}
+
+.stats-card i {
+    font-size: 40px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.stats-card h3 {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.stats-card p {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+    background: linear-gradient(135deg, #003366, #004080);
+}
+
+/* Smooth Scrollbar */
+.content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.content::-webkit-scrollbar-thumb {
+    background: #004080;
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #0066cc;
+    border-radius: 10px;
+}
+
+/* Login Page Styling */
+.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f4f4f4;
+}
+
+.login-container {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+    width: 400px; /* Increased width */
+    text-align: center;
+}
+
+.login-container h2 {
+    margin-bottom: 20px;
+    font-size: 24px; /* Increased font size */
+    color: #004080;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 12px; /* Increased padding */
+    margin: 10px 0; /* Increased margin */
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px; /* Increased font size */
+}
+
+.login-container button {
+    width: 100%;
+    padding: 12px;
+    background: #004080;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 16px; /* Increased font size */
+    border-radius: 6px;
+}
+
+.login-container button:hover {
+    background: #003366;
+}
+
+.error-message {
+    color: red;
+    margin-top: 12px;
+    font-size: 14px; /* Adjusted font size */
+}
+
+
